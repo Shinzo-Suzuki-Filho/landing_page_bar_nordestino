@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta: author="Shinzo Suzuki - Full Stack Developer">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bar Nordestino - O Melhor do Nordeste Brasileiro</title>
+
+    <meta
+      name="description"
+      content="Bar Nordestino: Cervejas artesanais, forró e o melhor do estilo nordestino brasileiro. Venha nos visitar!"
+    />
+    <meta
+      name="keywords"
+      content="bar nordestino, cerveja artesanal, forró, brega, more"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Roboto+Slab:wght@400;700&family=Roboto:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              terra: '#703518', // Earthy Red/Brown (Barro)
+              sol: '#FF9900', // Sun Orange
+              mandacaru: '#4C5D28', // Cactus Green
+              charcoal: '#121212', // Keep dark base
+              areia: '#F3E5AB', // Sand/Beige
+              couro: '#5D4037', // Leather
+            },
+            fontFamily: {
+              sans: ['Roboto', 'sans-serif'],
+              serif: ['Roboto Slab', 'serif'],
+              display: ['Pirata One', 'cursive'],
+            },
+            backgroundImage: {
+              'hero-texture': "linear-gradient(to bottom, rgba(18,18,18,0.4), rgba(18,18,18,1)), url('https://images.unsplash.com/photo-1563518880315-998824e8e2c0?q=80&w=2070&auto=format&fit=crop')", // Sertão landscape fallback
+              'xilo-pattern': "url('https://www.transparenttextures.com/patterns/wood-pattern.png')", // Reusing wood pattern but contextualizing as xilogravura
+            }
+          },
+        },
+      }
+    </script>
+
+    <link rel="stylesheet" href="./css/styles.css" />
+
+    <script src="./js/script.js" defer></script>
+  </head>
+  <body class="bg-charcoal text-gray-200 font-serif overflow-x-hidden relative"> 
+    <!-- Background overlay for unification (Xilogravura/Leather effect) -->
+    <div class="fixed inset-0 pointer-events-none opacity-20 z-0 bg-xilo-pattern mix-blend-overlay"></div>
+
+    <header class="sticky top-0 z-50 shadow-2xl bg-terra/95 backdrop-blur-md border-b-4 border-sol">
+      <div
+        class="container mx-auto px-4 py-3 flex justify-between items-center"
+      >
+        <a
+          href="#inicio"
+          class="flex items-center gap-3 group"
+        >
+          <img
+            src="./img/logo.svg"
+            alt="Bar Nordestino Logo"
+            class="h-16 transform group-hover:rotate-6 transition duration-500 drop-shadow-md brightness-125"
+          />
+          <div class="flex flex-col">
+            <span class="text-3xl font-display text-areia tracking-wide leading-none group-hover:text-sol transition-colors drop-shadow-lg">BAR NORDESTINO</span>
+            <span class="text-xs text-sol uppercase tracking-[0.3em] font-sans font-bold">Raiz & Rock</span>
+          </div>
+        </a>
+
+        <nav class="hidden md:flex space-x-8 uppercase text-sm font-bold tracking-wider">
+          <a href="#inicio" class="text-areia hover:text-sol transition-all duration-300 border-b-2 border-transparent hover:border-sol">Início</a>
+          <a href="#sobre" class="text-areia hover:text-sol transition-all duration-300 border-b-2 border-transparent hover:border-sol">Sobre</a>
+          <a href="#cardapio" class="text-areia hover:text-sol transition-all duration-300 border-b-2 border-transparent hover:border-sol">Cardápio</a>
+          <a href="#eventos" class="text-areia hover:text-sol transition-all duration-300 border-b-2 border-transparent hover:border-sol">Eventos</a>
+          <a href="#blog" class="text-areia hover:text-sol transition-all duration-300 border-b-2 border-transparent hover:border-sol">Blog</a>
+          <a href="#contato" class="text-areia hover:text-sol transition-all duration-300 border-b-2 border-transparent hover:border-sol">Contato</a>
+        </nav>
+
+        <button
+          id="menu-toggle"
+          class="md:hidden text-areia p-2 focus:outline-none hover:bg-white/5 rounded-lg transition"
+        >
+          <svg
+            class="w-8 h-8"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M4 6h16M4 12h16m-7 6h7"
+            ></path>
+          </svg>
+        </button>
+      </div>
+
+      <nav
+        id="mobile-menu"
+        class="hidden md:hidden bg-terra border-t border-sol/30 shadow-inner"
+      >
+        <a href="#inicio" class="block py-3 px-6 text-areia hover:bg-white/5 hover:text-sol transition duration-300 border-l-4 border-transparent hover:border-sol">Início</a>
+        <a href="#sobre" class="block py-3 px-6 text-areia hover:bg-white/5 hover:text-sol transition duration-300 border-l-4 border-transparent hover:border-sol">Sobre</a>
+        <a href="#cardapio" class="block py-3 px-6 text-areia hover:bg-white/5 hover:text-sol transition duration-300 border-l-4 border-transparent hover:border-sol">Cardápio</a>
+        <a href="#eventos" class="block py-3 px-6 text-areia hover:bg-white/5 hover:text-sol transition duration-300 border-l-4 border-transparent hover:border-sol">Eventos</a>
+        <a href="#blog" class="block py-3 px-6 text-areia hover:bg-white/5 hover:text-sol transition duration-300 border-l-4 border-transparent hover:border-sol">Blog</a>
+        <a href="#contato" class="block py-3 px-6 text-areia hover:bg-white/5 hover:text-sol transition duration-300 border-l-4 border-transparent hover:border-sol">Contato</a>
+      </nav>
+    </header>
+
+    <main class="relative z-10">
+      <section
+        id="inicio"
+        class="bg-hero-texture bg-cover bg-center bg-fixed min-h-screen flex items-center justify-center text-center p-4 relative"
+      >
+        <!-- Overlay gradient for better text readability and warmth -->
+        <div class="absolute inset-0 bg-gradient-to-b from-terra/60 via-transparent to-charcoal"></div>
+
+        <div
+          class="relative bg-couro/90 backdrop-blur-sm p-10 md:p-16 rounded-sm shadow-2xl max-w-4xl border-y-4 border-sol"
+        >
+          <!-- Decoration corners (Triangles/Sertão Style) -->
+          <div class="absolute top-0 left-0 w-0 h-0 border-t-[40px] border-t-sol border-r-[40px] border-r-transparent -mt-4 -ml-4"></div>
+          <div class="absolute top-0 right-0 w-0 h-0 border-t-[40px] border-t-sol border-l-[40px] border-l-transparent -mt-4 -mr-4"></div>
+          <div class="absolute bottom-0 left-0 w-0 h-0 border-b-[40px] border-b-sol border-r-[40px] border-r-transparent -mb-4 -ml-4"></div>
+          <div class="absolute bottom-0 right-0 w-0 h-0 border-b-[40px] border-b-sol border-l-[40px] border-l-transparent -mb-4 -mr-4"></div>
+
+          <img
+            src="./img/logo.svg"
+            alt="Bar Nordestino - Estilo Sertão Rock"
+            class="w-48 md:w-64 mx-auto mb-8 drop-shadow-2xl filter brightness-110"
+            loading="eager"
+          />
+
+          <h1
+            class="text-5xl md:text-8xl font-display text-areia mb-6 drop-shadow-lg leading-tight"
+          >
+            <span class="text-sol block text-2xl md:text-3xl font-sans tracking-[0.5em] mb-2 uppercase font-bold">Autêntico</span>
+            Sertão & Rock
+          </h1>
+          
+          <div class="flex justify-center items-center gap-4 mb-8">
+             <div class="h-1 w-12 bg-mandacaru"></div>
+             <div class="text-sol text-2xl">&diams;</div>
+             <div class="h-1 w-12 bg-mandacaru"></div>
+          </div>
+
+          <p class="text-xl md:text-2xl text-gray-200 mb-10 max-w-2xl mx-auto font-serif leading-relaxed">
+            Cachaça da Boa, Carne de Sol e a <strong class="text-sol">Sinfonia do Rock'n'Roll</strong>.
+          </p>
+          
+          <a
+            href="#cardapio"
+            class="group relative inline-flex items-center justify-center px-8 py-4 text-lg font-bold text-terra transition-all duration-200 bg-sol font-sans uppercase tracking-widest hover:bg-areia hover:text-terra focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-sol"
+          >
+             <span>Ver Oferendas</span>
+             <svg class="w-5 h-5 ml-2 -mr-1 transition-transform group-hover:translate-x-1" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
+          </a>
+        </div>
+      </section>
+
+      <section id="sobre" class="py-20 md:py-32 relative bg-couro text-areia border-b-4 border-terra">
+         <div class="absolute inset-0 bg-xilo-pattern opacity-10 mix-blend-multiply"></div>
+         <div class="container mx-auto px-4 relative z-10">
+           <div class="max-w-4xl mx-auto text-center">
+             <h2
+               class="text-5xl md:text-7xl font-display text-sol mb-12 uppercase drop-shadow-md"
+             >
+               <span class="block text-lg font-sans text-areia tracking-widest mb-2 border-b border-sol inline-block pb-1">Nossa Saga</span>
+               Sobre a Casa
+             </h2>
+             
+             <div class="bg-charcoal/60 p-8 rounded-sm border-2 border-terra/60 shadow-xl backdrop-blur-sm relative">
+               <!-- Decorative X -->
+               <div class="absolute -top-3 -left-3 text-sol text-4xl leading-none">&times;</div>
+               <div class="absolute -bottom-3 -right-3 text-sol text-4xl leading-none">&times;</div>
+
+               <p class="text-xl text-gray-200 mb-8 font-serif leading-relaxed">
+                 [Placeholder para texto sobre a mistura de Cangaço e Rock, a jornada do Cangaço Urbano.]
+               </p>
+               <p class="text-lg text-sol mb-8 italic border-l-4 border-mandacaru pl-4">
+                 "[Placeholder para parágrafo sobre a honra, a terra e a música.]"
+               </p>
+               <p class="text-lg text-gray-300">
+                 [Placeholder para mais detalhes sobre a hospitalidade sertaneja.]
+               </p>
+               
+               <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6 text-center font-display">
+                  <div class="p-4 border border-sol/20 rounded bg-charcoal/80">
+                    <span class="block text-5xl text-sol mb-2">20+</span>
+                    <span class="text-sm uppercase tracking-widest text-areia font-sans">Cachaças</span>
+                  </div>
+                  <div class="p-4 border border-sol/20 rounded bg-charcoal/80">
+                    <span class="block text-5xl text-sol mb-2">100%</span>
+                    <span class="text-sm uppercase tracking-widest text-areia font-sans">Forró & Rock</span>
+                  </div>
+                   <div class="p-4 border border-sol/20 rounded bg-charcoal/80">
+                    <span class="block text-5xl text-sol mb-2">5</span>
+                    <span class="text-sm uppercase tracking-widest text-areia font-sans">Estrelas</span>
+                  </div>
+               </div>
+             </div>
+           </div>
+         </div>
+       </section>
+
+      <section id="cardapio" class="py-20 md:py-32 bg-charcoal relative border-b-4 border-terra">
+        <!-- Decoration top right -->
+        <div class="absolute top-0 right-0 w-32 h-32 opacity-10 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-sol to-transparent"></div>
+
+        <div class="container mx-auto px-4 relative z-10">
+          <div class="text-center mb-16">
+            <h2
+              class="text-5xl md:text-7xl font-display text-areia mb-4 uppercase"
+            >
+              Comes & Bebes
+            </h2>
+            <div class="h-1 w-24 bg-sol mx-auto"></div>
+          </div>
+          
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+            <!-- Card 1 -->
+            <div class="group bg-terra p-1 rounded-sm shadow-xl hover:-translate-y-2 transition-transform duration-500">
+              <div class="h-full bg-charcoal/90 p-8 border border-sol/20 group-hover:border-sol/60 transition-colors flex flex-col items-center text-center relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-sol to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                
+                <div class="w-16 h-16 bg-terra mb-6 rounded-full flex items-center justify-center border-2 border-sol text-sol shadow-[0_0_15px_rgba(255,153,0,0.3)]">
+                  <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+                </div>
+
+                <h3 class="text-3xl font-display text-areia mb-4 group-hover:text-sol transition-colors">
+                  Cervejas & Cachaças
+                </h3>
+                <p class="text-gray-400 font-sans leading-relaxed">
+                  Cervejas geladas e a melhor seleção de cachaças envelhecidas do sertão.
+                </p>
+              </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="group bg-terra p-1 rounded-sm shadow-xl hover:-translate-y-2 transition-transform duration-500 relative z-10">
+               <!-- Highlight tag for center card -->
+               <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-sol text-charcoal text-xs font-bold px-4 py-1 uppercase tracking-widest shadow-md z-20 font-sans">
+                 O Favorito
+               </div>
+              <div class="h-full bg-charcoal/90 p-8 border border-sol/20 group-hover:border-sol/60 transition-colors flex flex-col items-center text-center relative overflow-hidden">
+                 <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-sol to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                
+                <div class="w-16 h-16 bg-terra mb-6 rounded-full flex items-center justify-center border-2 border-sol text-sol shadow-[0_0_15px_rgba(255,153,0,0.3)]">
+                  <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                </div>
+
+                <h3 class="text-3xl font-display text-areia mb-4 group-hover:text-sol transition-colors">
+                  Tira-Gostos Arretados
+                </h3>
+                <p class="text-gray-400 font-sans leading-relaxed">
+                  Torresmo, queijo coalho e macaxeira frita pra acompanhar a bebedeira.
+                </p>
+              </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="group bg-terra p-1 rounded-sm shadow-xl hover:-translate-y-2 transition-transform duration-500">
+              <div class="h-full bg-charcoal/90 p-8 border border-sol/20 group-hover:border-sol/60 transition-colors flex flex-col items-center text-center relative overflow-hidden">
+                 <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-sol to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                
+                <div class="w-16 h-16 bg-terra mb-6 rounded-full flex items-center justify-center border-2 border-sol text-sol shadow-[0_0_15px_rgba(255,153,0,0.3)]">
+                  <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                </div>
+
+                <h3 class="text-3xl font-display text-areia mb-4 group-hover:text-sol transition-colors">
+                  Banquete Sertanejo
+                </h3>
+                <p class="text-gray-400 mb-6 font-sans">
+                  Pratos fartos pra matar a fome de leão.
+                </p>
+                <ul class="text-gray-400 text-sm space-y-2 text-left w-full pl-4 border-l border-sol/30 font-serif">
+                  <li class="flex items-center"><span class="text-sol mr-2">&diams;</span> Baião de Dois</li>
+                  <li class="flex items-center"><span class="text-sol mr-2">&diams;</span> Carne de Sol c/ Nata</li>
+                  <li class="flex items-center"><span class="text-sol mr-2">&diams;</span> Moqueca de Peixe</li>
+                  <li class="flex items-center"><span class="text-sol mr-2">&diams;</span> Buchada de Bode</li>
+                  <li class="flex items-center"><span class="text-sol mr-2">&diams;</span> Arroz de Cuxá</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="eventos" class="py-20 md:py-32 bg-couro relative border-b-4 border-terra">
+        <div class="absolute inset-0 bg-xilo-pattern opacity-10 mix-blend-multiply"></div>
+        
+        <div class="container mx-auto px-4 relative z-10">
+          <h2
+            class="text-5xl md:text-7xl font-display text-center text-areia mb-12 uppercase drop-shadow-lg"
+          >
+            <span class="block text-xl font-sans text-sol tracking-widest mb-2">Agenda Cultural</span>
+            Forró & Rock
+          </h2>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Event 1 -->
+            <div
+              class="group relative bg-charcoal p-6 rounded-sm shadow-xl border border-sol/30 hover:border-sol transition-all duration-300"
+            >
+              <div class="absolute top-0 right-0 p-2 bg-sol text-terra font-bold font-sans text-xs uppercase tracking-wider rounded-bl-lg">
+                Imperdível
+              </div>
+              
+              <div class="border-l-4 border-sol pl-4 mb-4">
+                 <h3 class="text-2xl font-bold text-areia font-display group-hover:text-sol transition-colors tracking-wide">
+                  Tributo a Luiz Gonzaga
+                </h3>
+                <p class="text-sm text-sol font-bold mt-1 uppercase tracking-wider font-sans">
+                  24 de Outubro | 21:00
+                </p>
+              </div>
+
+              <p class="text-gray-400 mb-6 font-sans leading-relaxed">
+                O Rei do Baião encontra a guitarra elétrica. Uma noite de clássicos com pegada rock.
+              </p>
+              
+              <a
+                href="event-pop&rock-classico.html"
+                target="_blank"
+                class="inline-block w-full text-center border border-sol text-sol font-bold py-2 px-4 rounded-sm hover:bg-sol hover:text-terra transition duration-300 uppercase tracking-widest text-sm"
+              >
+                Garantir Lugar
+              </a>
+            </div>
+
+            <!-- Event 2 -->
+             <div
+              class="group relative bg-charcoal p-6 rounded-sm shadow-xl border border-sol/30 hover:border-sol transition-all duration-300"
+            >
+              <div class="border-l-4 border-sol pl-4 mb-4">
+                 <h3 class="text-2xl font-bold text-areia font-display group-hover:text-sol transition-colors tracking-wide">
+                  Roda de Cordel
+                </h3>
+                 <p class="text-sm text-sol font-bold mt-1 uppercase tracking-wider font-sans">
+                  10 de Novembro | 18:00
+                </p>
+              </div>
+
+              <p class="text-gray-400 mb-6 font-sans leading-relaxed">
+                Poesia popular, xilogravura ao vivo e muita cachaça artesanal.
+              </p>
+              
+              <a
+                href="#"
+                class="inline-block w-full text-center border border-sol text-sol font-bold py-2 px-4 rounded-sm hover:bg-sol hover:text-terra transition duration-300 uppercase tracking-widest text-sm"
+              >
+                Saiba Mais
+              </a>
+            </div>
+
+            <!-- Event 3 -->
+             <div
+              class="group relative bg-charcoal p-6 rounded-sm shadow-xl border border-sol/30 hover:border-sol transition-all duration-300"
+            >
+               <div class="absolute top-0 right-0 p-2 bg-mandacaru text-areia font-bold font-sans text-xs uppercase tracking-wider rounded-bl-lg">
+                Semanal
+              </div>
+              <div class="border-l-4 border-sol pl-4 mb-4">
+                 <h3 class="text-2xl font-bold text-areia font-display group-hover:text-sol transition-colors tracking-wide">
+                  Karaokê Nordestino
+                </h3>
+                <p class="text-sm text-sol font-bold mt-1 uppercase tracking-wider font-sans">
+                  Sábados | 21:00
+                </p>
+              </div>
+
+              <p class="text-gray-400 mb-6 font-sans leading-relaxed">
+                De Alceu Valença a Raul Seixas. Solte a voz e ganhe uma dose se for aplaudido.
+              </p>
+              
+              <a
+                href="#"
+                class="inline-block w-full text-center border border-sol text-sol font-bold py-2 px-4 rounded-sm hover:bg-sol hover:text-terra transition duration-300 uppercase tracking-widest text-sm"
+              >
+                Inscrição
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="blog" class="py-20 md:py-32 bg-charcoal relative">
+        <div class="container mx-auto px-4">
+          <div class="text-center mb-16">
+             <h2
+              class="text-4xl md:text-6xl font-display text-sol mb-4 uppercase"
+            >
+              Causos & Notícias
+            </h2>
+            <div class="h-1 w-24 bg-areia mx-auto"></div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+            <div class="lg:col-span-2 space-y-8">
+              <article
+                class="group flex flex-col md:flex-row bg-terra/20 rounded-sm overflow-hidden border border-sol/20 hover:border-sol/60 transition-colors shadow-lg"
+              >
+                <!-- Placeholder Image -->
+                <div class="md:w-1/3 bg-gray-700 min-h-[200px] md:min-h-full relative overflow-hidden">
+                   <div class="absolute inset-0 bg-sol/20 mix-blend-overlay"></div>
+                </div>
+                
+                <div class="p-6 flex-1 flex flex-col justify-center">
+                  <h3 class="text-2xl font-bold text-areia mb-2 font-display group-hover:text-sol transition-colors tracking-wide">
+                    A História do Cangaço no Rock
+                  </h3>
+                  <p class="text-sm text-sol mb-4 uppercase tracking-wider font-bold">
+                    15 de Outubro, 2025
+                  </p>
+                  <p class="text-gray-300 font-sans leading-relaxed mb-4">
+                    Como o movimento Manguebeat e o Rock Rural influenciaram a nossa identidade...
+                  </p>
+                  <a
+                    href="#"
+                    class="inline-flex items-center text-sol hover:text-areia transition font-bold uppercase tracking-wider text-sm"
+                    >Ler Causo 
+                    <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                  </a>
+                </div>
+              </article>
+            </div>
+
+            <aside class="lg:col-span-1 bg-terra p-8 rounded-sm shadow-xl border-t-4 border-sol">
+              <h3 class="text-3xl font-display text-areia mb-6 text-center">
+                Entre pro Bando
+              </h3>
+              <p class="text-areia/80 text-center mb-6 font-sans text-sm">
+                Receba novidades e convites para eventos exclusivos do cangaço.
+              </p>
+              
+              <form id="cadastro-form" class="space-y-4">
+                <div class="relative">
+                   <input
+                    type="text"
+                    placeholder="Seu Vulgo (Nome)"
+                    class="w-full p-4 rounded-sm bg-charcoal text-gray-100 border border-sol/30 focus:border-sol focus:ring-1 focus:ring-sol outline-none transition-all placeholder-gray-500 font-sans"
+                    required
+                  />
+                </div>
+                <div class="relative">
+                  <input
+                    type="email"
+                    placeholder="Correio Eletrônico"
+                    class="w-full p-4 rounded-sm bg-charcoal text-gray-100 border border-sol/30 focus:border-sol focus:ring-1 focus:ring-sol outline-none transition-all placeholder-gray-500 font-sans"
+                    required
+                  />
+                </div>
+                <button
+                  type="submit"
+                  class="w-full bg-sol text-terra font-bold py-4 rounded-sm hover:bg-areia transition-colors uppercase tracking-widest shadow-lg font-sans"
+                >
+                  Jurar Lealdade
+                </button>
+              </form>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section id="contato" class="py-20 md:py-32 bg-couro text-areia relative">
+        <div class="absolute inset-0 bg-xilo-pattern opacity-10 mix-blend-multiply"></div>
+        <div class="container mx-auto px-4 relative z-10">
+          <h2
+            class="text-4xl md:text-6xl font-display text-center text-sol mb-12 uppercase drop-shadow-md"
+          >
+            <span class="block text-xl font-sans text-areia tracking-widest mb-2">Onde nos encontrar</span>
+            Localização & Contato
+          </h2>
+          
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 bg-charcoal/80 p-8 rounded-sm shadow-2xl border border-sol/20 backdrop-blur-sm">
+            <div class="space-y-8">
+              <p class="text-xl text-gray-200 mb-6 font-serif italic border-l-4 border-sol pl-4">
+                "As portas estão abertas, pode chegar que a casa é sua!"
+              </p>
+
+              <div class="space-y-6">
+                <div class="flex items-start">
+                  <div class="mr-4 text-sol mt-1">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                  </div>
+                  <div>
+                    <h4 class="text-sol font-bold uppercase tracking-wider text-sm mb-1">Endereço</h4>
+                    <p class="text-gray-300">[Rua do Bar, Número, Cidade/Estado]</p>
+                  </div>
+                </div>
+
+                <div class="flex items-start">
+                  <div class="mr-4 text-sol mt-1">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                  </div>
+                   <div>
+                    <h4 class="text-sol font-bold uppercase tracking-wider text-sm mb-1">Telefone</h4>
+                    <p class="text-gray-300">(XX) XXXX-XXXX</p>
+                  </div>
+                </div>
+
+                <div class="flex items-start">
+                   <div class="mr-4 text-sol mt-1">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                  </div>
+                   <div>
+                    <h4 class="text-sol font-bold uppercase tracking-wider text-sm mb-1">Email</h4>
+                    <p class="text-gray-300">contato@barnordestino.com</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex space-x-6 pt-6 border-t border-sol/20">
+                <a
+                  href="#"
+                  target="_blank"
+                  class="text-gray-400 hover:text-sol transition duration-300 transform hover:scale-110"
+                >
+                  <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                      d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"
+                    />
+                  </svg>
+                </a>
+                <a
+                  href="#"
+                  target="_blank"
+                  class="text-gray-400 hover:text-sol transition duration-300 transform hover:scale-110"
+                >
+                  <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                      d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"
+                    />
+                  </svg>
+                </a>
+                <a
+                  href="https://wa.me/XXXXXXXXXXX"
+                  target="_blank"
+                  class="text-gray-400 hover:text-sol transition duration-300 transform hover:scale-110"
+                >
+                  <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <div class="h-80 lg:h-full rounded-sm shadow-xl overflow-hidden border border-sol/30">
+              <iframe
+                title="Localização Bar Nordestino"
+                data-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3656.326200234515!2d-46.6575971!3d-23.5937409!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce59c869e5d483%3A0xc6c4f4f3e6e3c3f!2sRua%20do%20Bar%20do%20More!5e0!3m2!1spt-BR!2sbr!4v1634567890123!5m2!1spt-BR!2sbr"
+                width="100%"
+                height="100%"
+                style="border: 0"
+                allowfullscreen=""
+                loading="lazy"
+                class="lazy-map grayscale hover:grayscale-0 transition duration-700"
+              ></iframe>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-terra py-12 border-t-4 border-sol relative text-center">
+       <div class="absolute inset-0 bg-xilo-pattern opacity-10 mix-blend-multiply"></div>
+       
+      <div class="container mx-auto px-4 text-center text-areia/80 relative z-10">
+        
+        <img src="./img/logo.svg" alt="Bar Nordestino" class="h-16 mx-auto mb-6 opacity-90 brightness-110" />
+        
+        <p class="mb-4 text-sm font-sans uppercase tracking-widest">&copy; 2025 Bar Nordestino. Todos os direitos reservados.</p>
+        
+        <div class="flex justify-center space-x-6 mb-8 text-sm font-bold uppercase tracking-wider">
+           <a href="#inicio" class="hover:text-sol transition">Início</a>
+           <a href="#cardapio" class="hover:text-sol transition">Cardápio</a>
+           <a href="#eventos" class="hover:text-sol transition">Eventos</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

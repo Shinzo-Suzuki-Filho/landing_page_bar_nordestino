@@ -1,0 +1,32 @@
+/* Global Styles */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #121212;
+  background-image: url('https://www.transparenttextures.com/patterns/wood-pattern.png');
+  /* Fallback color defined in Tailwind config as charcoal */
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1e1e1e;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #703518; /* Terra */
+  border-radius: 5px;
+  border: 2px solid #1e1e1e;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #FF9900; /* Sol */
+}
+
+
+
